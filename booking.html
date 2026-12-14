@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Booking Trip | Temen Jalan Bandung</title>
+<title>Booking Trip Bandung, Jakarta &amp; Jogja | Temen Jalan Bandung</title>
 <meta name="description" content="Private trips in Bandung with local female guides and drivers. Custom itinerary, comfortable vehicle, and photo & video assistance."/>
 <link rel="canonical" href="https://temenjalanbandung.my.id/booking"/>
 <meta property="og:type" content="website"/>
@@ -263,14 +263,15 @@ const CONFIG = {
  * Silakan sesuaikan angkanya di sini kalau ada perubahan harga.
  * ============================================================ */
 
-// Harga One Day per destinasi, per tipe kendaraan
+// Harga private car per area — memakai tier Comfort (female driver) dari price list terbaru.
+// Basic/Premium dan harga Jogja ditampilkan di homepage dan dikonfirmasi lewat WhatsApp.
 const ONE_DAY_PRICES = {
     private: { // 1-6 tamu
-        ciwidey: 1250000,
-        lembang: 1200000,
-        pangalengan: 1300000,
-        city_half: 850000,
-        city_full: 1200000,
+        ciwidey: 1000000,
+        lembang: 950000,
+        pangalengan: 1050000,
+        city_half: 900000,
+        city_full: 900000,
     },
     hiace: { // 8-13 tamu
         ciwidey: 2000000,
@@ -285,8 +286,8 @@ const ONE_DAY_LABELS = {
     ciwidey: "Ciwidey (Full Day)",
     lembang: "Lembang (Full Day)",
     pangalengan: "Pangalengan (Full Day)",
-    city_half: "Bandung City Tour (Half Day)",
-    city_full: "Bandung City Tour (Full Day)",
+    city_half: "Bandung City (12 Jam)",
+    city_full: "Bandung City (12 Jam)",
 };
 
 // Biaya tambahan untuk 7 tamu: Rp150.000 PER HARI trip, sesuai Private Trip Price List
