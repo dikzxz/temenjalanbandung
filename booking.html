@@ -263,8 +263,7 @@ const CONFIG = {
  * Silakan sesuaikan angkanya di sini kalau ada perubahan harga.
  * ============================================================ */
 
-// Harga private car per area — memakai tier Comfort (female driver) dari price list terbaru.
-// Basic/Premium dan harga Jogja ditampilkan di homepage dan dikonfirmasi lewat WhatsApp.
+// Harga private car per area — memakai tier Comfort (female driver) dari pricelist terbaru.
 const ONE_DAY_PRICES = {
     private: { // 1-6 tamu
         ciwidey: 1000000,
@@ -282,12 +281,20 @@ const ONE_DAY_PRICES = {
     }
 };
 
+const JOGJA_PACKAGES = [
+    { id: "gunung-kidul", name: "Gunung Kidul", price: 1200000, destinations: ["On The Rock", "Pantai Mesra / Mbuluk", "Gesing Wonderland", "Obelix Sea View"] },
+    { id: "city-tour", name: "City Tour", price: 950000, destinations: ["Taman Sari", "Gembira Loka Zoo", "Candi Prambanan", "Chandari Heaven"] },
+    { id: "lava-tour", name: "Lava Tour", price: 1050000, destinations: ["Jeep Lava Tour", "Nawang Jagad", "Kville", "Suraloka Zoo"] },
+    { id: "custom-trip", name: "Custom Trip", price: 1250000, destinations: ["Lava Tour Merapi", "Candi Prambanan", "Gesing Wonderland", "Obelix Sea View"] }
+];
+
 const ONE_DAY_LABELS = {
     ciwidey: "Ciwidey (Full Day)",
     lembang: "Lembang (Full Day)",
     pangalengan: "Pangalengan (Full Day)",
     city_half: "Bandung City (12 Jam)",
     city_full: "Bandung City (12 Jam)",
+    jogja: "Jogja",
 };
 
 // Biaya tambahan untuk 7 tamu: Rp150.000 PER HARI trip, sesuai Private Trip Price List
@@ -342,6 +349,7 @@ let state = {
     step: 1,
     duration: null,       // '1day' | '2d1n' | ...
     oneDayChoice: null,   // key dari ONE_DAY_PRICES
+    jogjaPackage: null,
     multiDayChoice: null, // object paket dari MULTI_DAY_PACKAGES
     guests: 2,
     vehicle: "private",   // 'private' | 'hiace'
@@ -376,8 +384,17 @@ function calculatePrice() {
 
     if (state.duration === "1day") {
         if (!state.oneDayChoice) return { base: 0, extra: 0, total: 0, note: "" };
-        const table = state.vehicle === "hiace" ? ONE_DAY_PRICES.hiace : ONE_DAY_PRICES.private;
-        base = table[state.oneDayChoice] || 0;
+        if (state.oneDayChoice === "jogja") {
+            if (state.vehicle === "hiace" || state.guests > 6) {
+                unresolved = true;
+                priceNote = "Pricelist Jogja berlaku untuk private car maksimal 6 orang. Hubungi tim kami untuk grup yang lebih besar.";
+            } else if (state.jogjaPackage) {
+                base = JOGJA_PACKAGES.find((pkg) => pkg.id === state.jogjaPackage)?.price || 0;
+            }
+        } else {
+            const table = state.vehicle === "hiace" ? ONE_DAY_PRICES.hiace : ONE_DAY_PRICES.private;
+            base = table[state.oneDayChoice] || 0;
+        }
     } else if (state.multiDayChoice) {
         if (state.vehicle === "hiace") {
             unresolved = true;
@@ -391,7 +408,7 @@ function calculatePrice() {
     }
 
     const days = DURATION_DAYS[state.duration] || 1;
-    const extra = (state.guests === 7 && !unresolved) ? EXTRA_PER_DAY_FOR_7_GUESTS * days : 0;
+    const extra = (state.guests === 7 && !unresolved && state.oneDayChoice !== "jogja") ? EXTRA_PER_DAY_FOR_7_GUESTS * days : 0;
 
     let addonTotal = 0;
     if (state.addonDrone && ADD_ONS[state.addonDrone]) addonTotal += ADD_ONS[state.addonDrone].price;
@@ -404,6 +421,9 @@ function calculatePrice() {
 
 function currentPackageLabel() {
     if (state.duration === "1day") {
+        if (state.oneDayChoice === "jogja") {
+            return JOGJA_PACKAGES.find((pkg) => pkg.id === state.jogjaPackage)?.name || "Jogja — pilih paket";
+        }
         return state.oneDayChoice ? ONE_DAY_LABELS[state.oneDayChoice] : "—";
     }
     if (state.multiDayChoice) {
@@ -457,17 +477,32 @@ function renderPackageOptions() {
             btn.className = "w-full glass-card p-5 rounded-xl flex justify-between items-center text-left";
             btn.innerHTML = `
                 <span>${ONE_DAY_LABELS[key]}</span>
-                <span class="text-secondary text-sm" data-price-${key}></span>
+                <span class="text-secondary text-sm" data-price-${key}>${key === "jogja" ? "Pilih paket Jogja" : ""}</span>
             `;
             btn.addEventListener("click", () => {
                 state.oneDayChoice = key;
+                if (key === "jogja" && !state.jogjaPackage) state.jogjaPackage = JOGJA_PACKAGES[0].id;
+                if (key !== "jogja") state.jogjaPackage = null;
                 document.querySelectorAll("#packageOptions button").forEach(b => b.classList.remove("active-option"));
                 btn.classList.add("active-option");
+                renderPackageOptions();
                 validateStep();
                 updateSidebar();
             });
             container.appendChild(btn);
         });
+        if (state.oneDayChoice === "jogja") {
+            const picker = document.createElement("div");
+            picker.className = "grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3";
+            picker.innerHTML = JOGJA_PACKAGES.map((pkg) => `<button type="button" data-jogja-package="${pkg.id}" class="glass-card p-4 rounded-xl text-left ${state.jogjaPackage === pkg.id ? "active-option" : ""}"><span class="font-semibold">${pkg.name}</span><span class="block text-xs text-on-surface-variant mt-2">${pkg.destinations.join(" · ")}</span><span class="block text-secondary font-semibold mt-3">${formatIDR(pkg.price)} / mobil</span></button>`).join("");
+            container.appendChild(picker);
+            picker.querySelectorAll("[data-jogja-package]").forEach((pkgButton) => pkgButton.addEventListener("click", () => {
+                state.jogjaPackage = pkgButton.dataset.jogjaPackage;
+                renderPackageOptions();
+                validateStep();
+                updateSidebar();
+            }));
+        }
         refreshOneDayPriceLabels();
     } else if (state.duration) {
         sub.textContent = "Pilih salah satu paket berikut (harga untuk Private Car, 1–6 tamu).";
@@ -503,7 +538,7 @@ function refreshOneDayPriceLabels() {
     const table = state.vehicle === "hiace" ? ONE_DAY_PRICES.hiace : ONE_DAY_PRICES.private;
     Object.keys(ONE_DAY_LABELS).forEach(key => {
         const el = document.querySelector(`[data-price-${key}]`);
-        if (el) el.textContent = formatIDR(table[key]);
+        if (el && key !== "jogja") el.textContent = formatIDR(table[key]);
     });
 }
 
@@ -622,8 +657,13 @@ function renderSummary() {
             }
         </div>
     `;
-    document.getElementById("inclusionsText").textContent = INCLUSIONS;
-    document.getElementById("exclusionsText").textContent = EXCLUSIONS;
+    const isJogja = state.oneDayChoice === "jogja";
+    document.getElementById("inclusionsText").textContent = isJogja
+        ? "1 unit private car (maks. 6 orang), female driver, guide (full menemani trip), BBM, air mineral, custom itinerary, maksimal 12 jam per hari dan 1 area per hari."
+        : INCLUSIONS;
+    document.getElementById("exclusionsText").textContent = isJogja
+        ? "Parkir di luar area wisata, parkir wisata, tiket masuk wisata dan aktivitas, makan & minum customer."
+        : EXCLUSIONS;
     renderAddonOptions();
 }
 
@@ -896,7 +936,7 @@ function validateStep() {
     let valid = false;
     switch (state.step) {
         case 1: valid = !!state.duration; break;
-        case 2: valid = state.duration === "1day" ? !!state.oneDayChoice : !!state.multiDayChoice; break;
+        case 2: valid = state.duration === "1day" ? (!!state.oneDayChoice && (state.oneDayChoice !== "jogja" || !!state.jogjaPackage)) : !!state.multiDayChoice; break;
         case 3: valid = state.guests > 0; break;
         case 4: valid = !!state.customerName && !!state.customerOrigin && !!state.customerEmail && isValidEmail(state.customerEmail) && !!state.pickup && !!state.tripDate; break;
         default: valid = true;
