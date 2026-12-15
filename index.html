@@ -326,22 +326,6 @@
     </div>
   </div>
 </section>
-<section id="packages" class="pt-10 pb-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-  <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-    <div><span class="font-label-md text-label-md text-secondary uppercase tracking-[0.2em]">Bandung · Jakarta · Jogja</span><h2 class="font-headline-lg text-headline-lg text-on-background mt-2">Paket Populer</h2></div>
-    <button class="text-secondary font-label-md text-label-md hover:underline" id="packagesBookBtn">Rencanakan Perjalanan →</button>
-  </div>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <article class="glass-card rounded-2xl overflow-hidden shadow-sm"><img class="w-full h-44 object-cover" src="images/dest/tangkuban-perahu-1.webp" alt="Wisata Lembang Bandung"><div class="p-5"><span class="text-xs text-secondary">BANDUNG · 1 HARI</span><h3 class="font-headline-md text-xl text-on-background mt-2">Lembang Tour</h3><p class="text-sm text-on-surface-variant mt-1">Mulai dari</p><strong class="text-secondary text-lg">Rp 850.000 / mobil</strong></div></article>
-            <article class="glass-card rounded-2xl overflow-hidden shadow-sm"><img class="w-full h-44 object-cover" src="images/dest/kawah-putih-2.webp" alt="Wisata Ciwidey Bandung"><div class="p-5"><span class="text-xs text-secondary">BANDUNG · 1 HARI</span><h3 class="font-headline-md text-xl text-on-background mt-2">Ciwidey Tour</h3><p class="text-sm text-on-surface-variant mt-1">Mulai dari</p><strong class="text-secondary text-lg">Rp 875.000 / mobil</strong></div></article>
-            <article class="glass-card rounded-2xl overflow-hidden shadow-sm"><img class="w-full h-44 object-cover" src="images/dest/braga-city-walk-2.webp" alt="Bandung City Tour"><div class="p-5"><span class="text-xs text-secondary">BANDUNG · 1 HARI</span><h3 class="font-headline-md text-xl text-on-background mt-2">Bandung City Tour</h3><p class="text-sm text-on-surface-variant mt-1">Mulai dari</p><strong class="text-secondary text-lg">Rp 800.000 / mobil</strong></div></article>
-    <article class="glass-card rounded-2xl overflow-hidden shadow-sm"><img class="w-full h-44 object-cover" src="images/foto%20baru/jogja.jpg" alt="Tugu Jogja"><div class="p-5"><span class="text-xs text-secondary">DESTINASI PILIHAN</span><h3 class="font-headline-md text-xl text-on-background mt-2">Jogja Private Trip</h3><p class="text-sm text-on-surface-variant mt-1">Gunung Kidul · City Tour · Lava Tour · Custom Trip</p><a class="inline-flex text-secondary font-semibold mt-3 hover:underline" href="#heroBookBtn">Pilih Jogja di booking →</a></div></article>
-  </div>
-  <div class="mt-8 rounded-2xl border border-secondary/20 bg-surface-container-low p-6 md:p-8 grid md:grid-cols-[1fr_2fr] gap-5 items-center">
-    <div><span class="font-label-md text-label-md text-secondary uppercase tracking-widest">Perjalanan lintas kota</span><h3 class="font-headline-md text-2xl text-on-background mt-2">Combine Trip</h3><p class="text-on-surface-variant mt-2">Gabungkan Jakarta, Bandung, dan Jogja dalam satu itinerary yang fleksibel.</p></div>
-    <div class="flex flex-wrap items-center justify-center gap-3 text-center"><div class="rounded-xl bg-white/70 p-4 min-w-28"><b class="text-secondary">Hari 1</b><p>Jakarta</p></div><span class="text-secondary text-2xl">→</span><div class="rounded-xl bg-white/70 p-4 min-w-28"><b class="text-secondary">Hari 2</b><p>Bandung</p></div><span class="text-secondary text-2xl">→</span><div class="rounded-xl bg-white/70 p-4 min-w-28"><b class="text-secondary">Hari 3</b><p>Jogja</p></div></div>
-  </div>
-</section>
 <!-- About Us Section -->
 <section class="py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="about">
 <div class="grid md:grid-cols-2 gap-16 items-center">
@@ -1222,7 +1206,6 @@ Enjoy customized private trips, hidden gems, local food, and unforgettable exper
             tripTypeModal.classList.remove("flex");
         }
         document.getElementById("heroBookBtn").addEventListener("click", openTripTypeModal);
-        document.getElementById("packagesBookBtn").addEventListener("click", openTripTypeModal);
         document.getElementById("plannerBookBtn").addEventListener("click", openTripTypeModal);
         document.getElementById("tripTypeClose").addEventListener("click", closeTripTypeModal);
         document.getElementById("tripTypeOverlay").addEventListener("click", closeTripTypeModal);
