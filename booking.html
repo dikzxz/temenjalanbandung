@@ -340,7 +340,7 @@ const DURATIONS = [
 ];
 
 const INCLUSIONS = "Private car, Female Driver Profesional, Fuel selama trip, Toll Fee, Air Mineral, Bantuan Foto & Video, Rekomendasi Tempat Lokal.";
-const EXCLUSIONS = "Tiket masuk tempat wisata, Seluruh biaya parkir (termasuk parkir restoran), Makan driver Rp50.000/hari, Makan & minum selama trip, Akomodasi/hotel/villa, Pengeluaran pribadi (belanja, oleh-oleh, dll), Asuransi perjalanan.";
+const EXCLUSIONS = "Tiket masuk tempat wisata, Parkir, Makan driver Rp50.000/hari, Makan & minum selama trip, Akomodasi/hotel/villa, Pengeluaran pribadi (belanja, oleh-oleh, dll), Asuransi perjalanan.";
 
 /* ============================================================
  * STATE
@@ -662,7 +662,7 @@ function renderSummary() {
         ? "1 unit private car (maks. 6 orang), female driver, guide (full menemani trip), BBM, air mineral, custom itinerary, maksimal 12 jam per hari dan 1 area per hari."
         : INCLUSIONS;
     document.getElementById("exclusionsText").textContent = isJogja
-        ? "Seluruh biaya parkir (termasuk parkir restoran), makan driver Rp50.000/hari, tiket masuk wisata dan aktivitas, makan & minum customer."
+        ? "Parkir, makan driver Rp50.000/hari, tiket masuk wisata dan aktivitas, makan & minum customer."
         : EXCLUSIONS;
     renderAddonOptions();
 }
