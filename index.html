@@ -558,6 +558,24 @@
 </div>
 </section>
 <!-- Package Pricing Modal -->
+<!-- Pricelist carousel -->
+<div class="hidden fixed inset-0 z-[80] items-center justify-center p-4 md:p-8" id="pricelistModal" aria-label="Pricelist" role="dialog" aria-modal="true">
+<div class="absolute inset-0 bg-black/75" id="pricelistOverlay"></div>
+<div class="relative z-10 flex w-full max-w-5xl flex-col items-center rounded-2xl border border-secondary/30 bg-surface-container-low p-4 pb-5 shadow-2xl md:p-6">
+<button class="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-background/90 text-on-surface-variant shadow hover:text-secondary" id="pricelistClose" aria-label="Tutup pricelist"><span class="material-symbols-outlined">close</span></button>
+<div class="mb-3 w-full pr-12 text-center"><p class="font-label-sm text-secondary uppercase tracking-[0.2em]">Pricelist</p><h2 class="font-headline-md text-xl text-on-background">Pilih perjalanan favoritmu</h2></div>
+<div class="relative flex min-h-0 w-full items-center justify-center">
+<button type="button" class="absolute left-1 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-surface shadow-lg text-secondary hover:bg-secondary hover:text-white md:left-3" id="pricelistPrev" aria-label="Pricelist sebelumnya"><span class="material-symbols-outlined">chevron_left</span></button>
+<div class="flex w-full touch-pan-y items-center justify-center overflow-hidden" id="pricelistSlideArea">
+<img class="max-h-[min(66vh,720px)] max-w-[82%] select-none rounded-lg object-contain shadow-xl" id="pricelistImage" src="images/foto%20baru/pricelistbandung.jpeg" alt="Pricelist Bandung" draggable="false"/>
+</div>
+<button type="button" class="absolute right-1 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-surface shadow-lg text-secondary hover:bg-secondary hover:text-white md:right-3" id="pricelistNext" aria-label="Pricelist berikutnya"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+<div class="mt-3 flex items-center justify-center gap-2" id="pricelistDots" aria-label="Pilih pricelist"></div>
+<p class="mt-1 text-xs text-on-surface-variant" id="pricelistCaption" aria-live="polite"></p>
+<button type="button" class="gold-gradient mt-4 w-full max-w-sm rounded-xl px-8 py-3.5 font-label-md text-on-secondary shadow-lg transition hover:scale-[1.02]" id="pricelistBookBtn">Book Your Trip <span class="material-symbols-outlined ml-1 align-middle text-base">arrow_forward</span></button>
+</div>
+</div>
 <!-- Promo popup -->
 <div class="hidden fixed inset-0 z-[80] items-center justify-center p-5" id="promoModal">
 <div class="absolute inset-0 bg-black/70" id="promoOverlay"></div>
@@ -1109,9 +1127,68 @@ Enjoy customized private trips, hidden gems, local food, and unforgettable exper
             document.body.style.overflow = ptIsOpen() ? "hidden" : "";
         }
 
-        // Tombol booking langsung membuka wizard Private Trip.
-        document.getElementById("heroBookBtn").addEventListener("click", openPrivateWizard);
-        document.getElementById("plannerBookBtn").addEventListener("click", openPrivateWizard);
+        // Tampilkan pricelist dulu sebelum membuka wizard Private Trip.
+        const PRICELISTS = [
+            { src: "images/foto%20baru/pricelistbandung.jpeg", title: "Pricelist Bandung" },
+            { src: "images/foto%20baru/pricelistjakarta.jpeg", title: "Pricelist Jakarta" },
+            { src: "images/foto%20baru/pricelistjogja.jpeg", title: "Pricelist Jogja" }
+        ];
+        const pricelistModal = document.getElementById("pricelistModal");
+        const pricelistImage = document.getElementById("pricelistImage");
+        const pricelistCaption = document.getElementById("pricelistCaption");
+        const pricelistDots = document.getElementById("pricelistDots");
+        let activePricelist = 0;
+        let pricelistTouchX = null;
+        function renderPricelist() {
+            const item = PRICELISTS[activePricelist];
+            pricelistImage.src = item.src;
+            pricelistImage.alt = item.title;
+            pricelistCaption.textContent = `${item.title} · ${activePricelist + 1} / ${PRICELISTS.length}`;
+            pricelistDots.innerHTML = PRICELISTS.map((_, i) => `<button type="button" data-pricelist-index="${i}" aria-label="Tampilkan ${PRICELISTS[i].title}" aria-current="${i === activePricelist ? "true" : "false"}" class="h-2.5 w-2.5 rounded-full transition ${i === activePricelist ? "bg-secondary scale-110" : "bg-outline-variant hover:bg-secondary/60"}"></button>`).join("");
+            pricelistDots.querySelectorAll("[data-pricelist-index]").forEach((dot) => dot.addEventListener("click", () => {
+                activePricelist = Number(dot.dataset.pricelistIndex);
+                renderPricelist();
+            }));
+        }
+        function changePricelist(delta) {
+            activePricelist = (activePricelist + delta + PRICELISTS.length) % PRICELISTS.length;
+            renderPricelist();
+        }
+        function openPricelist() {
+            activePricelist = 0;
+            renderPricelist();
+            pricelistModal.classList.remove("hidden");
+            pricelistModal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+        function closePricelist() {
+            pricelistModal.classList.add("hidden");
+            pricelistModal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+        document.getElementById("heroBookBtn").addEventListener("click", openPricelist);
+        document.getElementById("plannerBookBtn").addEventListener("click", openPricelist);
+        document.getElementById("pricelistPrev").addEventListener("click", () => changePricelist(-1));
+        document.getElementById("pricelistNext").addEventListener("click", () => changePricelist(1));
+        document.getElementById("pricelistClose").addEventListener("click", closePricelist);
+        document.getElementById("pricelistOverlay").addEventListener("click", closePricelist);
+        document.getElementById("pricelistBookBtn").addEventListener("click", () => {
+            closePricelist();
+            openPrivateWizard();
+        });
+        pricelistModal.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowLeft") changePricelist(-1);
+            if (event.key === "ArrowRight") changePricelist(1);
+            if (event.key === "Escape") closePricelist();
+        });
+        const pricelistSlideArea = document.getElementById("pricelistSlideArea");
+        pricelistSlideArea.addEventListener("touchstart", (event) => { pricelistTouchX = event.changedTouches[0].clientX; }, { passive: true });
+        pricelistSlideArea.addEventListener("touchend", (event) => {
+            if (pricelistTouchX === null) return;
+            const delta = event.changedTouches[0].clientX - pricelistTouchX;
+            if (Math.abs(delta) > 45) changePricelist(delta < 0 ? 1 : -1);
+            pricelistTouchX = null;
+        }, { passive: true });
 
         document.getElementById("destGalleryClose").addEventListener("click", closeDestGallery);
         document.getElementById("destGalleryOverlay").addEventListener("click", closeDestGallery);
