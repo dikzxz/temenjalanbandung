@@ -738,7 +738,7 @@ Enjoy customized private trips, hidden gems, local food, and unforgettable exper
                 { name: "Custom Trip", price: 1250000, destinations: ["Lava Tour Merapi", "Candi Prambanan", "Gesing Wonderland", "Obelix Sea View"] }
             ],
             includes: ["1 unit private car", "Female driver", "Guide (full menemani trip)", "BBM", "Air mineral", "Custom itinerary", "Maks. 12 jam penggunaan kendaraan per hari, 1 area per hari"],
-            excludes: ["Seluruh biaya parkir", "Tiket masuk wisata dan aktivitas", "Makan & minum customer"]
+            excludes: ["Seluruh biaya parkir", "Makan driver Rp50.000/hari", "Tiket masuk wisata dan aktivitas", "Makan & minum customer"]
         };
         const ptJogjaPkgFromState = (dayIndex) => {
             const key = PT.areas[dayIndex];
@@ -756,8 +756,8 @@ Enjoy customized private trips, hidden gems, local food, and unforgettable exper
                     hiace:  ["Private Hiace (maks. 12 orang)", "Female driver", "BBM", "Tol (sudah termasuk)", "Air mineral (sudah termasuk)", "1 area dalam 1 hari", "Max. 10 hours"]
                 },
                 exc: {
-                    family: ["Seluruh biaya parkir", "Tiket wisata/aktivitas"],
-                    hiace:  ["Seluruh biaya parkir", "Tiket wisata/aktivitas", "Makan & minum customer"]
+                    family: ["Seluruh biaya parkir", "Makan driver Rp50.000/hari", "Tiket wisata/aktivitas"],
+                    hiace:  ["Seluruh biaya parkir", "Makan driver Rp50.000/hari", "Tiket wisata/aktivitas", "Makan & minum customer"]
                 }
             },
             comfort: {
@@ -767,8 +767,8 @@ Enjoy customized private trips, hidden gems, local food, and unforgettable exper
                     hiace:  ["Private Hiace (maks. 12 orang)", "Female driver", "BBM", "Tol (sudah termasuk)", "Air mineral (sudah termasuk)", "Custom itinerary", "1 area dalam 1 hari", "Max. 12 hours"]
                 },
                 exc: {
-                    family: ["Seluruh biaya parkir", "Tiket wisata/aktivitas"],
-                    hiace:  ["Seluruh biaya parkir", "Tiket wisata/aktivitas", "Makan & minum customer"]
+                    family: ["Seluruh biaya parkir", "Makan driver Rp50.000/hari", "Tiket wisata/aktivitas"],
+                    hiace:  ["Seluruh biaya parkir", "Makan driver Rp50.000/hari", "Tiket wisata/aktivitas", "Makan & minum customer"]
                 }
             },
             premium: {
@@ -778,8 +778,8 @@ Enjoy customized private trips, hidden gems, local food, and unforgettable exper
                     hiace:  ["Private Hiace (maks. 12 orang)", "Female driver", "BBM", "Tol (sudah termasuk)", "Air mineral (sudah termasuk)", "Custom itinerary", "Female guide (full assist)", "Bantu foto & video", "Full assistance selama perjalanan", "6 spot dalam 1 area", "Max. 12 hours"]
                 },
                 exc: {
-                    family: ["Seluruh biaya parkir", "Tiket wisata/aktivitas"],
-                    hiace:  ["Seluruh biaya parkir", "Tiket wisata/aktivitas", "Makan & minum customer"]
+                    family: ["Seluruh biaya parkir", "Makan driver Rp50.000/hari", "Tiket wisata/aktivitas"],
+                    hiace:  ["Seluruh biaya parkir", "Makan driver Rp50.000/hari", "Tiket wisata/aktivitas", "Makan & minum customer"]
                 }
             }
         };
@@ -813,10 +813,11 @@ Enjoy customized private trips, hidden gems, local food, and unforgettable exper
         const ptJkTiers = (svc) => (ptVeh() === "hiace" && svc.tiersHiace ? svc.tiersHiace : svc.tiers);
         const ptJkPrice = (svc) => (ptVeh() === "hiace" && svc.priceHiace ? svc.priceHiace : svc.price);
         function ptJkInfo(svc, tk) {
-            if (!svc.tiers) return { inc: PT_TRANSFER_INC, exc: [] };
+            if (!svc.tiers) return { inc: PT_TRANSFER_INC, exc: ["Makan driver Rp50.000/hari"] };
             if (!tk) return null;
             const t = PT_TIERS[tk];
             const exc = t.exc[ptVeh()].slice();
+            exc.push("Makan driver Rp50.000/hari");
             if (!exc.includes("Makan & minum customer")) exc.push("Makan & minum customer");
             return { inc: t.inc[ptVeh()], exc };
         }
