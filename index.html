@@ -558,91 +558,6 @@
 </div>
 </section>
 <!-- Package Pricing Modal -->
-<!-- Trip Type Choice -->
-<div class="hidden fixed inset-0 z-[60] items-center justify-center px-margin-mobile py-8" id="tripTypeModal">
-<div class="absolute inset-0 bg-black/70" id="tripTypeOverlay"></div>
-<div class="relative bg-surface-container-low border border-secondary/30 rounded-xl max-w-md w-full p-6 md:p-10 text-center">
-<button class="absolute top-6 right-6 text-on-surface-variant hover:text-secondary" id="tripTypeClose">
-<span class="material-symbols-outlined">close</span>
-</button>
-<h3 class="font-headline-lg text-headline-lg text-on-background mb-2">Ada 2 Pilihan</h3>
-<p class="font-body-md text-body-md text-on-surface-variant mb-8">Mau perjalanan seperti apa yang kamu cari?</p>
-<div class="flex flex-col gap-4">
-<button class="gold-gradient w-full px-8 py-4 rounded-xl text-on-secondary font-label-md text-label-md hover:scale-[1.02] transition-all shadow-lg" id="privateTripBtn">Private Trip</button>
-<button class="w-full px-8 py-4 rounded-xl border border-secondary/40 text-secondary font-label-md text-label-md hover:bg-secondary/10 transition-all" id="openTripBtn">Open Trip</button>
-</div>
-</div>
-</div>
-<!-- Open Trip: pilih paket -->
-<div class="hidden fixed inset-0 z-[60] items-center justify-center px-margin-mobile py-8" id="openTripListModal">
-<div class="absolute inset-0 bg-black/70" id="openTripListOverlay"></div>
-<div class="relative bg-surface-container-low border border-secondary/30 rounded-xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 md:p-10">
-<button class="absolute top-6 right-6 text-on-surface-variant hover:text-secondary" id="openTripListClose">
-<span class="material-symbols-outlined">close</span>
-</button>
-<div class="text-center mb-8">
-<span class="font-label-sm text-label-sm text-secondary uppercase tracking-[0.2em]">Open Trip</span>
-<h3 class="font-headline-lg text-headline-lg text-on-background mt-1">Pilih Open Trip</h3>
-<p class="font-body-md text-body-md text-on-surface-variant mt-2">1 Hari, gabung bareng traveler lain dengan female guide.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="openTripListGrid"></div>
-<p class="font-body-md text-[12px] text-on-surface-variant text-center italic mt-6">Note: Open trip akan jalan jika peserta sudah mencapai minimum quota 10 orang.</p>
-</div>
-</div>
-
-<!-- Open Trip: form booking sederhana -->
-<div class="hidden fixed inset-0 z-[65] items-center justify-center px-margin-mobile py-8" id="openTripFormModal">
-<div class="absolute inset-0 bg-black/70" id="openTripFormOverlay"></div>
-<div class="relative bg-surface-container-low border border-secondary/30 rounded-xl max-w-lg w-full max-h-[88vh] overflow-y-auto p-6 md:p-10">
-<button class="absolute top-6 right-6 text-on-surface-variant hover:text-secondary" id="openTripFormClose">
-<span class="material-symbols-outlined">close</span>
-</button>
-<button class="mb-4 font-label-md text-label-md text-secondary hover:underline flex items-center gap-1" id="openTripFormBack">
-<span class="material-symbols-outlined text-base">arrow_back</span> Kembali pilih trip
-</button>
-<div class="mb-6">
-<span class="font-label-sm text-label-sm text-secondary uppercase tracking-[0.2em]">Open Trip</span>
-<h3 class="font-headline-md text-headline-md text-on-background mt-1" id="openTripFormTitle"></h3>
-</div>
-
-<label class="font-label-sm text-label-sm text-on-surface-variant block mb-2">Jumlah Peserta</label>
-<div class="flex items-center gap-4 mb-6">
-<button class="w-11 h-11 rounded-xl border border-secondary/30 flex items-center justify-center hover:bg-secondary/10" id="otGuestMinus" type="button">
-<span class="material-symbols-outlined">remove</span>
-</button>
-<span class="text-3xl font-headline-md text-secondary w-14 text-center" id="otGuestCount">1</span>
-<button class="w-11 h-11 rounded-xl border border-secondary/30 flex items-center justify-center hover:bg-secondary/10" id="otGuestPlus" type="button">
-<span class="material-symbols-outlined">add</span>
-</button>
-<span class="font-body-md text-body-md text-on-surface-variant">orang</span>
-</div>
-
-<label class="font-label-sm text-label-sm text-on-surface-variant block mb-2">Nama Lengkap</label>
-<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl px-5 py-3 text-on-surface mb-5" id="otName" placeholder="Nama lengkap" type="text"/>
-
-<label class="font-label-sm text-label-sm text-on-surface-variant block mb-2">Titik Jemput (Mepo)</label>
-<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl px-5 py-3 text-on-surface mb-5" id="otMepo">
-<option value="Alun Alun Bandung">Alun Alun Bandung</option>
-<option value="Stasiun Bandung">Stasiun Bandung</option>
-<option value="Lainnya">Lainnya (tulis di chat WhatsApp)</option>
-</select>
-
-<label class="font-label-sm text-label-sm text-on-surface-variant block mb-2">Tanggal Trip</label>
-<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl px-5 py-3 text-on-surface mb-2" id="otDate">
-<option value="">Pilih tanggal tersedia</option>
-</select>
-<p class="font-body-md text-[12px] text-secondary font-semibold mb-1" id="otDateHint"></p>
-<p class="hidden font-body-md text-[12px] text-red-600 mb-1" id="otDateErr">Pilih salah satu tanggal yang tersedia dulu ya.</p>
-<div class="mb-5"></div>
-
-<p class="font-body-md text-[12px] text-on-surface-variant italic mb-6" id="otPackageDetails">Open trip dijalankan jika kuota minimum terpenuhi. Detail peserta dan paket dikonfirmasi tim kami via WhatsApp.</p>
-
-<button class="gold-gradient w-full px-8 py-4 rounded-xl text-on-secondary font-label-md text-label-md hover:scale-[1.01] transition-all shadow-lg flex items-center justify-center gap-2" id="otSubmitBtn">
-<span class="material-symbols-outlined">chat</span> Lanjut ke WhatsApp
-</button>
-</div>
-</div>
-
 <!-- Promo popup -->
 <div class="hidden fixed inset-0 z-[80] items-center justify-center p-5" id="promoModal">
 <div class="absolute inset-0 bg-black/70" id="promoOverlay"></div>
@@ -651,16 +566,6 @@
 <span class="material-symbols-outlined">close</span>
 </button>
 <img id="promoImg" src="images/promo-1010.webp" alt="Promo Spesial 10.10 — Private Trip start from 750K per car" class="block mx-auto rounded-2xl shadow-2xl cursor-pointer" style="max-height:82vh;max-width:100%"/>
-</div>
-</div>
-<!-- Promo Open Trip (muncul dulu sebelum daftar open trip) -->
-<div class="hidden fixed inset-0 z-[80] items-center justify-center p-5" id="otPromoModal">
-<div class="absolute inset-0 bg-black/70" id="otPromoOverlay"></div>
-<div class="relative w-fit max-w-full">
-<button class="absolute -top-3 -right-3 z-10 w-9 h-9 rounded-full bg-white shadow-lg flex items-center justify-center text-on-background" id="otPromoClose" aria-label="Lanjut">
-<span class="material-symbols-outlined">close</span>
-</button>
-<img id="otPromoImg" src="images/promo-open-trip.webp" alt="Save the Date — Promo Oktober, Open Trip With Female Guide" class="block mx-auto rounded-2xl shadow-2xl cursor-pointer" style="max-height:82vh;max-width:100%"/>
 </div>
 </div>
 <!-- Private Trip Wizard -->
@@ -1203,156 +1108,9 @@ Enjoy customized private trips, hidden gems, local food, and unforgettable exper
             document.body.style.overflow = ptIsOpen() ? "hidden" : "";
         }
 
-        // "Start Your Journey" -> tampilkan pilihan Private Trip / Open Trip
-        const tripTypeModal = document.getElementById("tripTypeModal");
-        function openTripTypeModal() {
-            tripTypeModal.classList.remove("hidden");
-            tripTypeModal.classList.add("flex");
-        }
-        function closeTripTypeModal() {
-            tripTypeModal.classList.add("hidden");
-            tripTypeModal.classList.remove("flex");
-        }
-        document.getElementById("heroBookBtn").addEventListener("click", openTripTypeModal);
-        document.getElementById("plannerBookBtn").addEventListener("click", openTripTypeModal);
-        document.getElementById("tripTypeClose").addEventListener("click", closeTripTypeModal);
-        document.getElementById("tripTypeOverlay").addEventListener("click", closeTripTypeModal);
-        // Private Trip -> wizard (tujuan, jumlah orang, kategori, wisata, itinerary)
-        document.getElementById("privateTripBtn").addEventListener("click", () => {
-            closeTripTypeModal();
-            openPrivateWizard();
-        });
-        document.getElementById("openTripBtn").addEventListener("click", () => {
-            closeTripTypeModal();
-            openOpenTripListModal();
-        });
-
-        /* ==========================================================
-         * OPEN TRIP  —  EDIT DI SINI
-         * ----------------------------------------------------------
-         * Tambah/ubah paket open trip di array OPEN_TRIPS.
-         * "photos" pakai foto yang sudah ada di images/dest/ (spot yang
-         * sama juga dipakai di galeri Private Trip). Kalau file foto
-         * belum ada, otomatis tampil kotak "Foto menyusul".
-         * ========================================================== */
-        const OPEN_TRIPS = [
-            {
-                key: "lembang",
-                title: "Open Trip Lembang",
-                subtitle: "5 tempat dalam 1 hari · MEPO Bandung · Sabtu, 26 Desember 2026",
-                price: "IDR 350.000 / pack",
-                date: "Sabtu, 26 Desember 2026",
-                bonus: "Transport antar-jemput, tiket wisata, air mineral, guide & dokumentasi",
-                flyer: "images/foto%20baru/lembangposter.jpeg"
-            },
-            {
-                key: "ciwidey",
-                title: "Open Trip Ciwidey",
-                subtitle: "Sabtu, 26 November 2026 · detail destinasi dan harga via WhatsApp",
-                price: "Hubungi kami untuk harga terbaru",
-                date: "Sabtu, 26 November 2026",
-                bonus: "MEPO Bandung",
-                flyer: "images/foto%20baru/ciwideyposter.jpeg"
-            }
-        ];
-
-        const openTripListModal = document.getElementById("openTripListModal");
-        const openTripFormModal = document.getElementById("openTripFormModal");
-        let activeOpenTrip = null;
-
-        function renderOpenTripList() {
-            const grid = document.getElementById("openTripListGrid");
-            grid.innerHTML = OPEN_TRIPS.map(t => `
-                <button type="button" data-open-trip="${t.key}"
-                    class="text-left rounded-xl overflow-hidden border border-outline-variant/20 bg-surface-container hover:border-secondary/60 transition-all group">
-                    <div class="overflow-hidden bg-surface-container-high aspect-[3/4]">
-                        ${destThumb(t.flyer, t.title, "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500")}
-                    </div>
-                    <div class="p-4">
-                        <p class="font-label-md text-label-md text-on-background leading-tight">${t.title}</p>
-                        <p class="font-body-md text-[11px] text-on-surface-variant mt-1 leading-snug">${t.subtitle}</p>
-                        <p class="font-label-md text-label-md text-secondary mt-2">${t.price}</p>
-                        ${t.bonus ? `<p class="font-body-md text-[11px] text-on-surface-variant italic mt-0.5">${t.bonus}</p>` : ""}
-                    </div>
-                </button>
-            `).join("");
-            grid.querySelectorAll("[data-open-trip]").forEach(btn => {
-                btn.addEventListener("click", () => openOpenTripForm(btn.dataset.openTrip));
-            });
-        }
-
-        function openOpenTripListModal() {
-            renderOpenTripList();
-            openTripListModal.classList.remove("hidden");
-            openTripListModal.classList.add("flex");
-        }
-        function closeOpenTripListModal() {
-            openTripListModal.classList.add("hidden");
-            openTripListModal.classList.remove("flex");
-        }
-        document.getElementById("openTripListClose").addEventListener("click", closeOpenTripListModal);
-        document.getElementById("openTripListOverlay").addEventListener("click", closeOpenTripListModal);
-
-        let otGuests = 1;
-        const otGuestCountEl = document.getElementById("otGuestCount");
-        document.getElementById("otGuestMinus").addEventListener("click", () => {
-            otGuests = Math.max(1, otGuests - 1);
-            otGuestCountEl.textContent = otGuests;
-        });
-        document.getElementById("otGuestPlus").addEventListener("click", () => {
-            otGuests = Math.min(50, otGuests + 1);
-            otGuestCountEl.textContent = otGuests;
-        });
-
-        function openOpenTripForm(key) {
-            activeOpenTrip = OPEN_TRIPS.find(t => t.key === key);
-            if (!activeOpenTrip) return;
-            closeOpenTripListModal();
-            document.getElementById("openTripFormTitle").textContent = activeOpenTrip.title;
-            otGuests = 1;
-            otGuestCountEl.textContent = otGuests;
-            document.getElementById("otName").value = "";
-            const dateSelect = document.getElementById("otDate");
-            dateSelect.innerHTML = '<option value="">Pilih tanggal trip</option>' + `<option value="${activeOpenTrip.date}">${activeOpenTrip.date}</option>`;
-            dateSelect.value = activeOpenTrip.date;
-            document.getElementById("otDateHint").textContent = `${activeOpenTrip.date} · ${activeOpenTrip.price}`;
-            document.getElementById("otPackageDetails").textContent = `${activeOpenTrip.subtitle}. ${activeOpenTrip.bonus || ""} Total dan ketersediaan dikonfirmasi melalui WhatsApp.`;
-            document.getElementById("otDateErr").classList.add("hidden");
-            document.getElementById("otMepo").value = "Alun Alun Bandung";
-            openTripFormModal.classList.remove("hidden");
-            openTripFormModal.classList.add("flex");
-        }
-        function closeOpenTripForm() {
-            openTripFormModal.classList.add("hidden");
-            openTripFormModal.classList.remove("flex");
-        }
-        document.getElementById("openTripFormClose").addEventListener("click", closeOpenTripForm);
-        document.getElementById("openTripFormOverlay").addEventListener("click", closeOpenTripForm);
-        document.getElementById("openTripFormBack").addEventListener("click", () => {
-            closeOpenTripForm();
-            openOpenTripListModal();
-        });
-
-        document.getElementById("otSubmitBtn").addEventListener("click", () => {
-            if (!activeOpenTrip) return;
-            const name = document.getElementById("otName").value.trim();
-            const mepo = document.getElementById("otMepo").value;
-            const date = document.getElementById("otDate").value;
-            const dateErr = document.getElementById("otDateErr");
-            if (!date) { dateErr.classList.remove("hidden"); return; }
-            dateErr.classList.add("hidden");
-            const lines = [
-                `Halo, saya mau ikut *${activeOpenTrip.title}* 🙌`,
-                `Paket: ${activeOpenTrip.subtitle}`,
-                `Harga: ${activeOpenTrip.price}`,
-                `Jumlah peserta: ${otGuests} orang`,
-                name ? `Nama: ${name}` : null,
-                `Titik jemput: ${mepo}`,
-                date ? `Tanggal: ${date}` : null
-            ].filter(Boolean);
-            closeOpenTripForm();
-            openWhatsApp(lines.join("\n"));
-        });
+        // Tombol booking langsung membuka wizard Private Trip.
+        document.getElementById("heroBookBtn").addEventListener("click", openPrivateWizard);
+        document.getElementById("plannerBookBtn").addEventListener("click", openPrivateWizard);
 
         document.getElementById("destGalleryClose").addEventListener("click", closeDestGallery);
         document.getElementById("destGalleryOverlay").addEventListener("click", closeDestGallery);
@@ -2400,9 +2158,6 @@ Enjoy customized private trips, hidden gems, local food, and unforgettable exper
         ptEl("promoOverlay").addEventListener("click", closePromo);
         ptEl("promoImg").addEventListener("click", () => { closePromo(); openPrivateWizard(); });
         // Promo popup on initial page load is intentionally disabled.
-
-        /* ---------- Promo Open Trip: muncul dulu sebelum daftar open trip ---------- */
-        // Open Trip selection opens directly; no promo interstitial.
 
         /* ==========================================================
          * REVIEWS — Firestore (real-time, live buat semua pengunjung)
