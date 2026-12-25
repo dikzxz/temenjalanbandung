@@ -468,6 +468,9 @@
 <div class="text-center space-y-6 reveal"><div class="w-48 h-48 rounded-full overflow-hidden border-4 border-surface-container-high mx-auto"><img class="w-full h-full object-cover" src="images/foto%20baru/arie.jpeg" alt="Arvie, driver"/></div><div><h3 class="font-headline-md text-headline-md text-on-background">Arvie</h3><p class="font-label-md text-label-md text-secondary uppercase">Driver</p></div></div>
 <div class="text-center space-y-6 reveal"><div class="w-48 h-48 rounded-full overflow-hidden border-4 border-surface-container-high mx-auto"><img class="w-full h-full object-cover" src="images/foto%20baru/falen.jpeg" alt="Falen, driver"/></div><div><h3 class="font-headline-md text-headline-md text-on-background">Falen</h3><p class="font-label-md text-label-md text-secondary uppercase">Driver</p></div></div>
 <div class="text-center space-y-6 reveal"><div class="w-48 h-48 rounded-full overflow-hidden border-4 border-surface-container-high mx-auto"><img class="w-full h-full object-cover" src="images/foto%20baru/tama.jpeg" alt="Tama, driver"/></div><div><h3 class="font-headline-md text-headline-md text-on-background">Tama</h3><p class="font-label-md text-label-md text-secondary uppercase">Driver</p></div></div>
+<div class="text-center space-y-6 reveal"><div class="w-48 h-48 rounded-full overflow-hidden border-4 border-surface-container-high mx-auto"><img class="w-full h-full object-cover" src="images/foto%20baru/tehmei.jpeg" alt="Teh Mei, female guide and driver"/></div><div><h3 class="font-headline-md text-headline-md text-on-background">Teh Mei</h3><p class="font-label-md text-label-md text-secondary uppercase">Female Guide &amp; Driver</p></div></div>
+<div class="text-center space-y-6 reveal"><div class="w-48 h-48 rounded-full overflow-hidden border-4 border-surface-container-high mx-auto"><img class="w-full h-full object-cover" src="images/foto%20baru/tehlopi.jpeg" alt="Teh Lopi, female guide and driver"/></div><div><h3 class="font-headline-md text-headline-md text-on-background">Teh Lopi</h3><p class="font-label-md text-label-md text-secondary uppercase">Female Guide &amp; Driver</p></div></div>
+<div class="text-center space-y-6 reveal"><div class="w-48 h-48 rounded-full overflow-hidden border-4 border-surface-container-high mx-auto"><img class="w-full h-full object-cover" src="images/foto%20baru/tehica.jpeg" alt="Teh Ica, female guide and driver"/></div><div><h3 class="font-headline-md text-headline-md text-on-background">Teh Ica</h3><p class="font-label-md text-label-md text-secondary uppercase">Female Guide &amp; Driver</p></div></div>
 </div>
 </section>
 <!-- Gallery (Masonry style using columns) -->
@@ -830,7 +833,7 @@ Enjoy customized private trips, hidden gems, local food, and unforgettable exper
                 { name: "Custom Trip", price: 1250000, destinations: ["Lava Tour Merapi", "Candi Prambanan", "Gesing Wonderland", "Obelix Sea View"] }
             ],
             includes: ["1 unit private car", "Female driver", "Guide (full menemani trip)", "BBM", "Air mineral", "Custom itinerary", "Maks. 12 jam penggunaan kendaraan per hari, 1 area per hari"],
-            excludes: ["Parkir di luar area wisata", "Parkir wisata", "Tiket masuk wisata dan aktivitas", "Makan & minum customer"]
+            excludes: ["Seluruh biaya parkir", "Tiket masuk wisata dan aktivitas", "Makan & minum customer"]
         };
         const ptJogjaPkgFromState = (dayIndex) => {
             const key = PT.areas[dayIndex];
@@ -848,30 +851,30 @@ Enjoy customized private trips, hidden gems, local food, and unforgettable exper
                     hiace:  ["Private Hiace (maks. 12 orang)", "Female driver", "BBM", "Tol (sudah termasuk)", "Air mineral (sudah termasuk)", "1 area dalam 1 hari", "Max. 10 hours"]
                 },
                 exc: {
-                    family: ["Parkir", "Tiket wisata/aktivitas"],
-                    hiace:  ["Parkir", "Tiket wisata/aktivitas", "Makan & minum customer"]
+                    family: ["Seluruh biaya parkir", "Tiket wisata/aktivitas"],
+                    hiace:  ["Seluruh biaya parkir", "Tiket wisata/aktivitas", "Makan & minum customer"]
                 }
             },
             comfort: {
                 name: "Comfort", tagline: "Show & Go", maxSpot: Infinity, maxCafe: Infinity,
                 inc: {
                     family: ["Private car (maks. 6 orang)", "Female driver", "BBM", "Air mineral", "Tol", "Durasi 12 jam", "Custom itinerary", "Maks. 6 orang"],
-                    hiace:  ["Private Hiace (maks. 12 orang)", "Female driver", "BBM", "Tol (sudah termasuk)", "Parkir 2× restoran", "Air mineral (sudah termasuk)", "Custom itinerary", "1 area dalam 1 hari", "Max. 12 hours"]
+                    hiace:  ["Private Hiace (maks. 12 orang)", "Female driver", "BBM", "Tol (sudah termasuk)", "Air mineral (sudah termasuk)", "Custom itinerary", "1 area dalam 1 hari", "Max. 12 hours"]
                 },
                 exc: {
-                    family: ["Parkir", "Tiket wisata/aktivitas"],
-                    hiace:  ["Parkir", "Tiket wisata/aktivitas", "Makan & minum customer"]
+                    family: ["Seluruh biaya parkir", "Tiket wisata/aktivitas"],
+                    hiace:  ["Seluruh biaya parkir", "Tiket wisata/aktivitas", "Makan & minum customer"]
                 }
             },
             premium: {
                 name: "Premium", tagline: "Full Travel Experience", badge: "Rekomendasi", maxSpot: 6, maxCafe: 2,
                 inc: {
-                    family: ["Private car (maks. 6 orang)", "Female driver", "Guide / full menemani trip", "BBM", "Air mineral", "Tol", "Parkir resto 2× (Lunch & Dinner)", "Durasi 12 jam", "Custom itinerary", "Bantuan foto & video", "Maks. 6 orang"],
-                    hiace:  ["Private Hiace (maks. 12 orang)", "Female driver", "BBM", "Tol (sudah termasuk)", "Parkir 2× restoran", "Air mineral (sudah termasuk)", "Custom itinerary", "Female guide (full assist)", "Bantu foto & video", "Full assistance selama perjalanan", "6 spot dalam 1 area", "Max. 12 hours"]
+                    family: ["Private car (maks. 6 orang)", "Female driver", "Guide / full menemani trip", "BBM", "Air mineral", "Tol", "Durasi 12 jam", "Custom itinerary", "Bantuan foto & video", "Maks. 6 orang"],
+                    hiace:  ["Private Hiace (maks. 12 orang)", "Female driver", "BBM", "Tol (sudah termasuk)", "Air mineral (sudah termasuk)", "Custom itinerary", "Female guide (full assist)", "Bantu foto & video", "Full assistance selama perjalanan", "6 spot dalam 1 area", "Max. 12 hours"]
                 },
                 exc: {
-                    family: ["Parkir", "Tiket wisata/aktivitas"],
-                    hiace:  ["Parkir", "Tiket wisata/aktivitas", "Makan & minum customer"]
+                    family: ["Seluruh biaya parkir", "Tiket wisata/aktivitas"],
+                    hiace:  ["Seluruh biaya parkir", "Tiket wisata/aktivitas", "Makan & minum customer"]
                 }
             }
         };
@@ -901,7 +904,7 @@ Enjoy customized private trips, hidden gems, local food, and unforgettable exper
         ];
 
         // Include layanan transfer Jakarta (3 layanan harga flat). Layanan Jakarta berkategori memakai include/exclude yang sama dengan Bandung.
-        const PT_TRANSFER_INC = ["Female driver", "Private car", "Tol", "Air mineral", "Parkir resto 2× jika ada"];
+        const PT_TRANSFER_INC = ["Female driver", "Private car", "Tol", "Air mineral"];
         const ptJkTiers = (svc) => (ptVeh() === "hiace" && svc.tiersHiace ? svc.tiersHiace : svc.tiers);
         const ptJkPrice = (svc) => (ptVeh() === "hiace" && svc.priceHiace ? svc.priceHiace : svc.price);
         function ptJkInfo(svc, tk) {
